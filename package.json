@@ -11,9 +11,9 @@
   },
   "dependencies": {
     "@globalhive/vuejs-tour": "^1.6.1",
-    "@intosoft/custoqr": "^0.0.7",
+    "@intosoft/custoqr": "^0.0.9",
     "@mdi/font": "^7.4.47",
-    "@ntohq/buefy-next": "^0.1.4",
+    "@ntohq/buefy-next": "^0.2.0",
     "@nuxtjs/i18n": "^10.8.0",
     "@pinia/nuxt": "^1.0.3",
     "bulma": "^0.9.4",
@@ -28,7 +28,7 @@
   },
   "devDependencies": {
     "@types/lodash-es": "^4.17.12",
-    "sass": "^1.74.1",
+    "sass": "^1.108.2",
     "vue-gtag-next": "^1.14.0"
   },
   "engines": {
