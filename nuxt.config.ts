@@ -18,16 +18,19 @@ export default defineNuxtConfig({
     detectBrowserLanguage: false,
     vueI18n: './i18n.config.ts'
   },
-  lodash: {
-    prefix: "_",
-    prefixSkip: ["string"],
-    upperAfterPrefix: false,
-    exclude: ["map"]
+  imports: {
+    // Funciones de lodash usadas en la app, auto-importadas con el prefijo "_".
+    // (Reemplaza al módulo nuxt-lodash, que no es compatible con Nuxt 4.)
+    presets: [
+      {
+        from: 'lodash-es',
+        imports: ['capitalize', 'reverse', 'sortBy'].map(name => ({ name, as: `_${name}` }))
+      }
+    ]
   },
   modules: [
     '@nuxtjs/i18n',
-    '@pinia/nuxt',
-    'nuxt-lodash'
+    '@pinia/nuxt'
   ],
   pinia: {
     storesDirs: ['./stores/**', './custom-folder/stores/**'],
