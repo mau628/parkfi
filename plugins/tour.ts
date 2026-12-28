@@ -1,6 +1,6 @@
-import VueJsTour from '@globalhive/vuejs-tour';
+import { VTour } from '@globalhive/vuejs-tour';
 import '@globalhive/vuejs-tour/dist/style.css';
 
 export default defineNuxtPlugin((nuxtApp) => {
-    nuxtApp.vueApp.use(VueJsTour, {})
+    nuxtApp.vueApp.component('VTour', VTour)
 })

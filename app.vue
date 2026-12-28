@@ -76,8 +76,8 @@ const store = useConfiguracionStore()
 const { setLocale } = useI18n()
 const themeMediaValue = window.matchMedia('(prefers-color-scheme: dark)').matches ? "dark" : "light";
 /* DARK MODE
-  Debe agregar la clase theme-dark a la etiqueta html para que funcione.
-  Disponible en bulma 1, sin embargo hay que esperar a que se integre en buefy
+  Bulma 1 y Buefy 3 usan el atributo data-theme de la etiqueta html.
+  El selector sigue oculto; por defecto se usa el tema claro (ver nuxt.config.ts).
 */
 const modoOscuro = ref(store.configuracion.Tema || themeMediaValue)
 const mostrarModalColaboracion = ref(false)
@@ -94,7 +94,7 @@ const cambiarTema = (tema: string) => {
   document.documentElement.dataset.theme = tema
 }
 
-cambiarTema(store.configuracion.Tema)
+if (store.configuracion.Tema) cambiarTema(store.configuracion.Tema)
 </script>
 
 <style>

@@ -41,9 +41,15 @@
 </template>
 
 <script lang="ts" setup>
+// Se importa el componente fuente y no el paquete compilado: este incluye su propia copia del
+// lector y descarga el binario WASM desde un CDN externo. Así se sirve desde el mismo sitio.
 // @ts-ignore
-import { QrcodeStream } from 'qrcode-reader-vue3'
+import QrcodeStream from 'qrcode-reader-vue3/src/components/QrcodeStream.vue'
+import { prepareZXingModule } from 'barcode-detector'
+import zxingWasmUrl from 'zxing-wasm/reader/zxing_reader.wasm?url'
 import { useI18n } from "vue-i18n"
+
+prepareZXingModule({ overrides: { locateFile: () => zxingWasmUrl } })
 const { t } = useI18n()
 
 const store = useConfiguracionStore()
