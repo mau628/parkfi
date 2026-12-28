@@ -20,9 +20,9 @@ const tourIniciado = ref(false)
 const actualizarBotones = () => {
   pasosStore.botones = {
     next: t('tour.siguiente'),
-    prev: t('tour.anterior'),
+    back: t('tour.anterior'),
     skip: t('tour.saltar'),
-    finish: t('tour.finalizar')
+    done: t('tour.finalizar')
   }
 }
 

@@ -1,5 +1,5 @@
 import '@mdi/font/css/materialdesignicons.css'
-import Buefy from '@ntohq/buefy-next'
+import Buefy from 'buefy'
 
 export default defineNuxtPlugin((nuxtApp) => {
     nuxtApp.vueApp.use(Buefy, {})

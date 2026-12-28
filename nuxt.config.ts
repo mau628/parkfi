@@ -1,6 +1,9 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   app: {
+    // Bulma 1 activa el modo oscuro según el sistema operativo. Se fija el tema claro
+    // mientras el selector de modo oscuro siga deshabilitado (ver app.vue).
+    head: { htmlAttrs: { 'data-theme': 'light' } },
     pageTransition: { name: 'page', mode: 'out-in' }
   },
   css: ["~/assets/css/global.scss"],
