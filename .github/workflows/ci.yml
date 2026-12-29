@@ -1,0 +1,30 @@
+# Comprueba que el sitio compila antes de fusionar: al llegar a master se despliega directamente.
+name: CI
+on:
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+# Si llega un commit nuevo al PR, cancela la ejecución anterior.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Las acciones se fijan por SHA (inmutable); Dependabot las mantiene actualizadas.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      # Mismo comando que en deploy.yml
+      - run: npx nuxt build --preset github_pages
