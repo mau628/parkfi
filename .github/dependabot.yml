@@ -9,6 +9,14 @@ updates:
     groups:
       # Agrupa parches y menores en un solo PR; los mayores llegan por separado.
       npm-minor-patch:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
+      # Igual para las correcciones de seguridad, que incluyen dependencias transitivas.
+      # Requiere activar "Dependabot security updates" en Settings > Advanced Security.
+      npm-security:
+        applies-to: security-updates
         update-types:
           - minor
           - patch
